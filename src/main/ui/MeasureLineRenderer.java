@@ -40,7 +40,7 @@ public class MeasureLineRenderer {
         } else if (lineNum % 2 == 0) {
             return "   ";
         } else {
-            return "———";
+            return "---";
         }
     }
 
@@ -85,21 +85,21 @@ public class MeasureLineRenderer {
     public String renderNoteHead(Note n) {
         switch (n.getLength()) {
             case WHOLE:
-                return "O ";
+                return "W ";
             case DOTTED_HALF:
-                return "o.";
+                return "H.";
             case HALF:
-                return "o ";
+                return "H ";
             case DOTTED_QUARTER:
-                return "●.";
+                return "Q.";
             case QUARTER:
-                return "● ";
+                return "Q ";
             case DOTTED_EIGHTH:
-                return "ó.";
+                return "E.";
             case EIGHTH:
-                return "ó ";
+                return "E ";
             case SIXTEENTH:
-                return "ö ";
+                return "S ";
         }
         return null;
     }
