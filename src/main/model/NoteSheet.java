@@ -56,7 +56,13 @@ public class NoteSheet {
         return this.staff;
     }
 
+    // EFFECTS: returns the current measure number
     public int getCurrentMeasureNum() {
         return this.currentMeasureNum;
+    }
+
+    // EFFECTS: returns the time signature
+    public int getTimeSignature() {
+        return timeSignature;
     }
 }

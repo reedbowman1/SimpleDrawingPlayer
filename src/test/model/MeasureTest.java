@@ -69,14 +69,47 @@ public class MeasureTest {
     }
 
     @Test
+    public void TestAddNoteNotesOverflowTwiceNewMeasure() {
+        assertNull(m.addNote(dottedHalf));
+        assertNull(m.addNote(new Note(6, DOTTED_EIGHTH)));
+        List<Note> n = m.addNote(new Note(5, HALF));
+        assertEquals(16, m.getFilledBeats());
+        assertEquals(3, m.getNumNotes());
+        assertEquals(2, n.size());
+        assertEquals(DOTTED_QUARTER, n.get(0).getLength());
+    }
+
+    @Test
     public void TestAddNoteFilledMeasure() {
         assertNull(m.addNote(dottedHalf));
         assertNull(m.addNote(quarter));
-        List<Note> n = m.addNote(quarter);
+        List<Note> n = m.addNote(new Note(6, HALF));
         assertEquals(16, m.getFilledBeats());
         assertEquals(2, m.getNumNotes());
         assertEquals(1, n.size());
-        assertEquals(QUARTER, n.get(0).getLength());
+        assertEquals(HALF, n.get(0).getLength());
+    }
+
+    @Test
+    public void TestAddNoteOverflowToDottedQuarter() {
+        assertNull(m.addNote(dottedHalf));
+        assertNull(m.addNote(quarter));
+        List<Note> n = m.addNote(new Note(9, DOTTED_QUARTER));
+        assertEquals(16, m.getFilledBeats());
+        assertEquals(2, m.getNumNotes());
+        assertEquals(1, n.size());
+        assertEquals(DOTTED_QUARTER, n.get(0).getLength());
+    }
+
+    @Test
+    public void TestAddNoteOverflowToWhole() {
+        assertNull(m.addNote(dottedHalf));
+        assertNull(m.addNote(quarter));
+        List<Note> n = m.addNote(new Note(18, WHOLE));
+        assertEquals(16, m.getFilledBeats());
+        assertEquals(2, m.getNumNotes());
+        assertEquals(1, n.size());
+        assertEquals(WHOLE, n.get(0).getLength());
     }
 
     @Test
