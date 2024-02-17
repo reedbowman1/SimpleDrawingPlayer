@@ -122,8 +122,6 @@ public class Measure {
     // EFFECTS: returns the length of a note given beats that are note head values
     private NoteLength getBeatsLength(int b) {
         switch (b) {
-            case 16:
-                return WHOLE;
             case 12:
                 return DOTTED_HALF;
             case 8:

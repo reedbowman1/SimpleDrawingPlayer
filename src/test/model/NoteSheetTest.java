@@ -23,6 +23,11 @@ public class NoteSheetTest {
     }
 
     @Test
+    public void TestConstructor() {
+        assertEquals(4, ns.getTimeSignature());
+    }
+
+    @Test
     public void TestAddNoteOneNote() {
         ns.addNote(quarter);
         assertEquals(0, ns.getCurrentMeasureNum());

@@ -102,14 +102,14 @@ public class MeasureTest {
     }
 
     @Test
-    public void TestAddNoteOverflowToWhole() {
-        assertNull(m.addNote(dottedHalf));
+    public void TestAddNoteOverflowToHalf() {
+        assertNull(m.addNote(new Note(16, HALF)));
         assertNull(m.addNote(quarter));
-        List<Note> n = m.addNote(new Note(18, WHOLE));
+        List<Note> n = m.addNote(new Note(18, DOTTED_HALF));
         assertEquals(16, m.getFilledBeats());
-        assertEquals(2, m.getNumNotes());
+        assertEquals(3, m.getNumNotes());
         assertEquals(1, n.size());
-        assertEquals(WHOLE, n.get(0).getLength());
+        assertEquals(HALF, n.get(0).getLength());
     }
 
     @Test
