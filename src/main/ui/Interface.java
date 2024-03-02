@@ -26,12 +26,6 @@ public class Interface {
                 case 'r':
                     remove();
                     break;
-                case 'u':
-                    increaseVolume();
-                    break;
-                case 'd':
-                    decreaseVolume();
-                    break;
                 case 's':
                     render();
                     break;
@@ -65,14 +59,6 @@ public class Interface {
         System.out.println("Note Added!\n\n");
     }
 
-    private void decreaseVolume() {
-        System.out.println("Volume Decreased!");
-    }
-
-    private void increaseVolume() {
-        System.out.println("Volume Increased!");
-    }
-
     private int getTimeSig() throws IllegalArgumentException {
         System.out.println("Welcome to the Music Note Interface. \n Please select your time signature:");
         System.out.print("Time signature xx / 4: ");
@@ -85,7 +71,6 @@ public class Interface {
 
     private void showOptions() {
         System.out.println("Choose your option:\n\t-Add a note(a)\n\t-Remove last Note(r)");
-        System.out.println("\t-Increase Volume of a measure(u)\n\t-Decrease Volume of a measure(d)");
         System.out.println("\t-Render the staff (s)\n\t-Exit (e)");
     }
 }

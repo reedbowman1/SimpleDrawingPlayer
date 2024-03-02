@@ -39,18 +39,6 @@ public class NoteSheet {
         return n;
     }
 
-    // MODIFIES: this
-    // EFFECTS: increases the volumes of all notes in a given measure
-    public void increaseVolume(int measureNum) {
-        this.staff.get(measureNum).increaseVolumes();
-    }
-
-    // MODIFIES: this
-    // EFFECTS: decreases the volumes of all notes in a given measure
-    public void decreaseVolume(int measureNum) {
-        this.staff.get(measureNum).decreaseVolumes();
-    }
-
     // EFFECTS: returns the staff
     public List<Measure> getStaff() {
         return this.staff;

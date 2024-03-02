@@ -67,22 +67,6 @@ public class Measure {
         return n;
     }
 
-    // MODIFIES: this
-    // EFFECTS: increases the volume of each note in the measure
-    public void increaseVolumes() {
-        for (Note n : notes) {
-            n.increaseVolume();
-        }
-    }
-
-    // MODIFIES: this
-    // EFFECTS: decreases the volume of each note in the measure
-    public void decreaseVolumes() {
-        for (Note n : notes) {
-            n.decreaseVolume();
-        }
-    }
-
     // EFFECTS: returns the number of notes in the measure
     public int getNumNotes() {
         return this.notes.size();
