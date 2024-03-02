@@ -3,7 +3,7 @@ package model;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static model.Note.NoteLength.*;
+import static model.NoteLength.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class NoteSheetTest {

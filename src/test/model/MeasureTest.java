@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-import static model.Note.NoteLength.*;
+import static model.NoteLength.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class MeasureTest {

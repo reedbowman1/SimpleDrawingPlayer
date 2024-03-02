@@ -1,23 +1,53 @@
 package ui;
 
 import model.Note;
-import model.Note.NoteLength;
+import model.NoteLength;
 import model.NoteSheet;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.Scanner;
 
 public class Interface {
+    private static final String JSON_STORE = "./data/notesheet.json";
     private Scanner scanner;
     private NoteSheet noteSheet;
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
 
     public Interface() {
         this.scanner = new Scanner(System.in);
-        this.noteSheet = new NoteSheet(getTimeSig());
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
+        if (chooseLoad()) {
+            this.noteSheet = new NoteSheet(getTimeSig());
+        }
         showOptions();
-        getResponse(scanner.next().toLowerCase().charAt(0));
+        parseResponse(scanner.next().toLowerCase().charAt(0));
     }
 
-    private void getResponse(char response) {
+    private boolean chooseLoad() {
+        System.out.println("\nSelect from:\n\t-Load from file (l)\n\t-Create new file (n)");
+        String response = scanner.next();
+        if (response.equals("l")) {
+            try {
+                noteSheet = jsonReader.read();
+                System.out.print("Loaded staff with time signature " + noteSheet.getTimeSignature());
+                System.out.println("/4 from " + JSON_STORE);
+                return false;
+            } catch (IOException e) {
+                System.out.println("Unable to read from file: " + JSON_STORE);
+                return true;
+            }
+        } else if (! response.equals("n")) {
+            throw new IllegalArgumentException("Please enter a character from the list above.");
+        }
+        return true;
+    }
+
+    private void parseResponse(char response) {
         while (response != 'e') {
             switch (response) {
                 case 'a':
@@ -34,6 +64,25 @@ public class Interface {
             }
             showOptions();
             response = scanner.next().toLowerCase().charAt(0);
+        }
+        quitAndSave();
+    }
+
+    private void quitAndSave() {
+        System.out.println("\nSelect from:\n\t-Save file (s)\n\t-Exit without saving (q)");
+        String response = scanner.next();
+        if (response.equals("s")) {
+            try {
+                jsonWriter.open();
+                jsonWriter.write(noteSheet);
+                jsonWriter.close();
+                System.out.print("Saved staff with time signature " + noteSheet.getTimeSignature());
+                System.out.println("/4 to " + JSON_STORE);
+            } catch (FileNotFoundException e) {
+                System.out.println("Unable to write to file: " + JSON_STORE);
+            }
+        } else if (! response.equals("q")) {
+            throw new IllegalArgumentException("Please enter a character from the list above.");
         }
     }
 

@@ -2,9 +2,8 @@ package model;
 
 import java.util.ArrayList;
 import java.util.List;
-import model.Note.NoteLength;
 
-import static model.Note.NoteLength.*;
+import static model.NoteLength.*;
 
 public class Measure {
     private List<Note> notes;

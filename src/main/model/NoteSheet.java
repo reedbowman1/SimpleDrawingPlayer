@@ -1,9 +1,13 @@
 package model;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+import persistence.Writeable;
+
 import java.util.ArrayList;
 import java.util.List;
 
-public class NoteSheet {
+public class NoteSheet implements Writeable {
     private int timeSignature;
     private ArrayList<Measure> staff;
     private int currentMeasureNum;
@@ -52,5 +56,25 @@ public class NoteSheet {
     // EFFECTS: returns the time signature
     public int getTimeSignature() {
         return timeSignature;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("timeSignature", timeSignature);
+        json.put("notes", measuresToJson());
+        return json;
+    }
+
+    // EFFECTS: returns all notes on the staff as a JSON Array
+    private JSONArray measuresToJson() {
+        JSONArray jsonArray = new JSONArray();
+        for (Measure m : staff) {
+            for (Note n : m.getNotes()) {
+                jsonArray.put(n.toJson());
+            }
+        }
+
+        return jsonArray;
     }
 }
