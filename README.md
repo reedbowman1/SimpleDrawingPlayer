@@ -13,8 +13,9 @@ closely with MIDI software. I would like to gain a better understanding of synth
 - As a user, I want to be able to **add** a new note to a list of note values on a staff.
 - As a user, I want to be able to **remove** the last note from the note values on a staff.
 - As a user, I want to be able to **choose** the time signature of a track
-- As a user, I want to be able to **change** the properties of the track.
-  - Change the volume of a measure
 - As a user, I want to **see** all of my notes added to a staff in the order I have added them, with the correct
 noteheads and order.
 - As a user, I want to be able to **hear** the music that is played using the notes I have inputted in succession.
+- As a user, when I select the quit option from the application menu, I want to be reminded to **save** my staff
+to a file and have the _option_ to do so or not.
+- As a user, when I start the application, I want to be given the _option_ to **load** my staff from a file.

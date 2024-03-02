@@ -113,10 +113,9 @@ public class Measure {
                 return 3;
             case EIGHTH:
                 return 2;
-            case SIXTEENTH:
+            default:
                 return 1;
         }
-        return -1;
     }
 
     // EFFECTS: returns the length of a note given beats that are note head values
@@ -134,9 +133,8 @@ public class Measure {
                 return DOTTED_EIGHTH;
             case 2:
                 return EIGHTH;
-            case 1:
+            default:
                 return SIXTEENTH;
         }
-        return null;
     }
 }
