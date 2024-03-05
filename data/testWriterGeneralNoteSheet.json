@@ -1,0 +1,25 @@
+{
+    "notes": [
+        {
+            "length": 3,
+            "pitch": 13
+        },
+        {
+            "length": 4,
+            "pitch": 8
+        },
+        {
+            "length": 7,
+            "pitch": 10
+        },
+        {
+            "length": 7,
+            "pitch": 10
+        },
+        {
+            "length": 5,
+            "pitch": 4
+        }
+    ],
+    "timeSignature": 4
+}

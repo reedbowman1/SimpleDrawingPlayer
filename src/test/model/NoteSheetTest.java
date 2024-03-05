@@ -1,5 +1,7 @@
 package model;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -88,5 +90,32 @@ public class NoteSheetTest {
         assertEquals(QUARTER, ns.removeNote().getLength());
         assertEquals(0, ns.getCurrentMeasureNum());
         assertEquals(0, ns.getStaff().get(ns.getCurrentMeasureNum()).getNumNotes());
+    }
+
+    @Test
+    public void TestToJsonNoNotes() {
+        NoteSheet ns = new NoteSheet(4);
+        JSONObject expected = new JSONObject();
+        expected.put("timeSignature", 4);
+        assertEquals(expected.get("timeSignature"), ns.toJson().get("timeSignature"));
+        assertEquals(0, ((JSONArray)ns.toJson().get("notes")).length());
+    }
+
+    @Test
+    public void TestToJsonOneNote() {
+        NoteSheet ns = new NoteSheet(6);
+        ns.addNote(new Note(8, DOTTED_QUARTER));
+        assertEquals(6, ns.toJson().get("timeSignature"));
+        assertEquals(1, ((JSONArray)ns.toJson().get("notes")).length());
+    }
+
+    @Test
+    public void TestToJsonManyNotes() {
+        NoteSheet ns = new NoteSheet(8);
+        ns.addNote(new Note(8, DOTTED_QUARTER));
+        ns.addNote(new Note(18, SIXTEENTH));
+        ns.addNote(new Note(12, DOTTED_HALF));
+        assertEquals(8, ns.toJson().get("timeSignature"));
+        assertEquals(3, ((JSONArray)ns.toJson().get("notes")).length());
     }
 }
