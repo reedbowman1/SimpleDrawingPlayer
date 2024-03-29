@@ -5,6 +5,9 @@ import java.util.List;
 
 import static model.NoteLength.*;
 
+// Represents a measure of music that can hold up to x beats of music, where
+// x is how many 16th notes can fit into a bar given a time signature. Each measure
+// holds a collection of notes.
 public class Measure {
     private List<Note> notes;
     private int beats;
@@ -61,9 +64,12 @@ public class Measure {
     // MODIFIES: this
     // EFFECTS: removes the last note from the measure and returns it
     public Note removeNote() {
-        Note n = this.notes.remove(getNumNotes() - 1);
-        filledBeats -= getNoteBeats(n);
-        return n;
+        if (getNumNotes() > 0) {
+            Note n = this.notes.remove(getNumNotes() - 1);
+            filledBeats -= getNoteBeats(n);
+            return n;
+        }
+        return null;
     }
 
     // EFFECTS: returns the number of notes in the measure

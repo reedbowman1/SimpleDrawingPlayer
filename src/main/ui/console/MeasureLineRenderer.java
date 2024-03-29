@@ -1,10 +1,11 @@
-package ui;
+package ui.console;
 
 import model.*;
 
 import java.util.ArrayList;
 import java.util.List;
 
+// Renders lines and Notes for the console
 public class MeasureLineRenderer {
     private static final List<Integer> sharps = new ArrayList<>();
     private List<String> line;

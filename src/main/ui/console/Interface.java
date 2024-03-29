@@ -1,4 +1,4 @@
-package ui;
+package ui.console;
 
 import model.Note;
 import model.NoteLength;
@@ -10,6 +10,8 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.Scanner;
 
+
+// Provides user interface for the console
 public class Interface {
     private static final String JSON_STORE = "./data/notesheet.json";
     private Scanner scanner;
@@ -121,5 +123,9 @@ public class Interface {
     private void showOptions() {
         System.out.println("Choose your option:\n\t-Add a note(a)\n\t-Remove last Note(r)");
         System.out.println("\t-Render the staff (s)\n\t-Exit (e)");
+    }
+
+    public static void main(String[] args) {
+        new Interface();
     }
 }

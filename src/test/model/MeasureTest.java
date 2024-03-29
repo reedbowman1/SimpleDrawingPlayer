@@ -147,4 +147,26 @@ public class MeasureTest {
         assertEquals(0, m.getNumNotes());
         assertEquals(0, m.getFilledBeats());
     }
+
+    @Test
+    public void TestRemoveTooManyNotes() {
+        m.addNote(sixteenth);
+        m.addNote(whole);
+        assertEquals(3, m.getNumNotes());
+        Note n = m.removeNote();
+        assertEquals(2, m.getNumNotes());
+        assertEquals(DOTTED_EIGHTH, n.getLength());
+        assertEquals(13, m.getFilledBeats());
+        n = m.removeNote();
+        assertEquals(1, m.getNumNotes());
+        assertEquals(DOTTED_HALF, n.getLength());
+        assertEquals(1, m.getFilledBeats());
+        m.removeNote();
+        assertEquals(0, m.getNumNotes());
+        assertEquals(0, m.getFilledBeats());
+        m.removeNote();
+        m.removeNote();
+        assertEquals(0, m.getNumNotes());
+        assertEquals(0, m.getFilledBeats());
+    }
 }
