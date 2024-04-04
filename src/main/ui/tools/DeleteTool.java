@@ -6,6 +6,9 @@ import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+/**
+ * Represents a tool to remove a Note to a GUI
+ */
 public class DeleteTool extends Tool {
 
     public DeleteTool(StaffEditor editor, JComponent parent) {

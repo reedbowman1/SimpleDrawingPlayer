@@ -6,6 +6,9 @@ import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+/**
+ * Represents a tool to save a NoteSheet to a file from a GUI
+ */
 public class SaveTool extends Tool {
 
     public SaveTool(StaffEditor editor, JComponent parent) {

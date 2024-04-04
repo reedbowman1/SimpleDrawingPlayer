@@ -3,8 +3,10 @@ package model;
 import org.json.JSONObject;
 import persistence.Writeable;
 
-// Represents a single note of music. Holds values for the pitch and duration
-// of the note. Can be stored as a JSONObject by condensing data.
+/**
+ * Represents a single note of music. Holds values for the pitch and duration
+ * of the note. Can be stored as a JSONObject by condensing data.
+ */
 public class Note implements Writeable {
     private int pitch;
     private NoteLength length;

@@ -3,7 +3,9 @@ package ui.console;
 import model.Measure;
 import model.NoteSheet;
 
-// Renders the staff in ASCII for the console
+/**
+ * Renders the staff in ASCII for the console
+ */
 public class StaffRenderer {
     private NoteSheet noteSheet;
 

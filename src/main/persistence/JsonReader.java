@@ -12,8 +12,10 @@ import java.util.stream.Stream;
 
 import org.json.*;
 
-// Represents a reader that reads workroom from JSON data stored in file
-// CREDIT: CPSC 210 JsonSerializationDemo Project
+/**
+ * Represents a reader that reads workroom from JSON data stored in file
+ * CREDIT: CPSC 210 JsonSerializationDemo Project
+ */
 public class JsonReader {
     private String source;
 

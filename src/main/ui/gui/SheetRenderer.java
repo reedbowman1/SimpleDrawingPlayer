@@ -12,7 +12,9 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 
-// Renders graphics for all elements in the noteSheet it contains.
+/**
+ * Renders graphics for all elements in the noteSheet it contains.
+ */
 public class SheetRenderer extends JPanel {
 
     private static final int MUSIC_LINES_SPACE = 25;
@@ -70,7 +72,7 @@ public class SheetRenderer extends JPanel {
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
-            g.drawImage(img, pos, getPitchYPos(note.getPitch())  + 57,
+            g.drawImage(img, pos, getPitchYPos(note.getPitch()) + 57,
                     ACCIDENTAL_SPACE, 40, (img1, infoflags, x, y, width, height) -> false);
             return true;
         }

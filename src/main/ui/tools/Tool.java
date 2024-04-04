@@ -4,6 +4,9 @@ import ui.gui.StaffEditor;
 
 import javax.swing.*;
 
+/**
+ * Represents a tool button on a GUI
+ */
 public abstract class Tool {
     protected JButton button;
     protected StaffEditor editor;

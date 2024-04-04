@@ -5,9 +5,11 @@ import java.util.List;
 
 import static model.NoteLength.*;
 
-// Represents a measure of music that can hold up to x beats of music, where
-// x is how many 16th notes can fit into a bar given a time signature. Each measure
-// holds a collection of notes.
+/**
+ * Represents a measure of music that can hold up to x beats of music, where
+ * x is how many 16th notes can fit into a bar given a time signature. Each measure
+ * holds a collection of notes.
+ */
 public class Measure {
     private List<Note> notes;
     private int beats;

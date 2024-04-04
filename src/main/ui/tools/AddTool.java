@@ -8,6 +8,9 @@ import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+/**
+ * Represents a tool to add a Note to a GUI
+ */
 public class AddTool extends Tool {
 
     public AddTool(StaffEditor editor, JComponent parent) {

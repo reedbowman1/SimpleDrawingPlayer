@@ -13,10 +13,12 @@ import persistence.JsonWriter;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
-// Holds a SheetRender and controls administrative functions for
-// the class: loading, saving, initializing buttons and messages.
-// CREDIT: CPSC210 SimpleDrawingPlayer Class (for Tools and Graphics
-//         initialization)
+/**
+ * Holds a SheetRender and controls administrative functions for
+ *      the class: loading, saving, initializing buttons and messages.
+ * CREDIT: CPSC 210 SimpleDrawingPlayer Class (for Tools and Graphics
+ *      initialization)
+ */
 public class StaffEditor extends JFrame {
 
     public static final int WIDTH = 1000;
@@ -53,6 +55,7 @@ public class StaffEditor extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setVisible(true);
+        super.addWindowListener(new StaffWindowListener());
     }
 
 

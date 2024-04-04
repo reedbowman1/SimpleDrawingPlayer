@@ -3,6 +3,9 @@ package model;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Represents a length of a note from sixteenth to whole
+ */
 public enum NoteLength {
     WHOLE(1),
     DOTTED_HALF(2),

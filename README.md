@@ -1,4 +1,4 @@
-# Graphic MIDI Synth
+# Graphic Music Interface
 
 ## Project Description
 This project is a graphical musical staff interface, where a user can add notes to a timeline in a GUI and see them 
@@ -10,7 +10,7 @@ continuously. This project is interesting to me, as I am studying Applied Music 
 closely with music notation software. I would like to gain a better understanding of
 notation software layout and GUI's in Java.
 
-## User Stories:
+## User Stories
 - As a user, I want to be able to **add** a new note to a list of note values on a staff.
 - As a user, I want to be able to **remove** the last note from the note values on a staff.
 - As a user, I want to be able to **choose** the time signature of a track
@@ -18,7 +18,7 @@ notation software layout and GUI's in Java.
 noteheads and order.
 - As a user, I want to be able to **save** my staff to a file whenever I want.
 - As a user, I want to be able to **load** my staff from a file whenever I want.
-## Instructions for Grader:
+## Instructions for Grader
 - To **initialize**, you must give the program a time signature (an int value). This will be the number of quarter notes
 in a measure. For optimal performance, you want to keep this number _between 2 and 6_.
 - You can generate the **first required action** (adding a note to the staff) by pressing the "Add New Note" button.
@@ -29,3 +29,23 @@ button. You will then see that the last note added has been removed from the sta
 and measure lines.
 - You can **save** the state of my application by pressing the "Save Sheet" button.
 - You can **reload** the state of my application by pressing the "Load Sheet" button.
+### Phase 4: Task 2
+Event Log:
+
+- Thu Apr 04 12:28:07 PDT 2024
+Added note with pitch: 15, and length: DOTTED_EIGHTH
+
+- Thu Apr 04 12:28:14 PDT 2024
+Added note with pitch: 4, and length: WHOLE
+
+- Thu Apr 04 12:28:25 PDT 2024
+Added note with pitch: 10, and length: DOTTED_QUARTER
+
+- Thu Apr 04 12:28:28 PDT 2024
+Removed note with pitch: 10, and length: SIXTEENTH
+
+- Thu Apr 04 12:28:36 PDT 2024
+Removed note with pitch: 10, and length: QUARTER
+
+- Thu Apr 04 12:28:46 PDT 2024
+Added note with pitch: 12, and length: HALF

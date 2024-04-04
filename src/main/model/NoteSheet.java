@@ -7,9 +7,11 @@ import persistence.Writeable;
 import java.util.ArrayList;
 import java.util.List;
 
-// Represents a staff of music by holding a collection of measures.
-// Can hold an infinite amount of measures. Can be stored as a JSONObject
-// as a collection of notes and a time signature.
+/**
+ * Represents a staff of music by holding a collection of measures.
+ * Can hold an infinite amount of measures. Can be stored as a JSONObject
+ * as a collection of notes and a time signature.
+ */
 public class NoteSheet implements Writeable {
     private int timeSignature;
     private ArrayList<Measure> staff;
@@ -34,6 +36,9 @@ public class NoteSheet implements Writeable {
                 this.staff.get(currentMeasureNum).addNote(x);
             }
         }
+
+        EventLog.getInstance().logEvent(
+                new Event("Added note with pitch: " + n.getPitch() + ", and length: " + n.getLength()));
     }
 
     // MODIFIES: this
@@ -46,6 +51,9 @@ public class NoteSheet implements Writeable {
                 this.staff.remove(staff.size() - 1);
             }
         }
+
+        EventLog.getInstance().logEvent(
+                new Event("Removed note with pitch: " + n.getPitch() + ", and length: " + n.getLength()));
         return n;
     }
 

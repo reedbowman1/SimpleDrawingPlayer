@@ -11,7 +11,9 @@ import java.io.IOException;
 import java.util.Scanner;
 
 
-// Provides user interface for the console
+/**
+ * Provides user interface for the console
+ */
 public class Interface {
     private static final String JSON_STORE = "./data/notesheet.json";
     private Scanner scanner;
@@ -43,7 +45,7 @@ public class Interface {
                 System.out.println("Unable to read from file: " + JSON_STORE);
                 return true;
             }
-        } else if (! response.equals("n")) {
+        } else if (!response.equals("n")) {
             throw new IllegalArgumentException("Please enter a character from the list above.");
         }
         return true;
@@ -83,7 +85,7 @@ public class Interface {
             } catch (FileNotFoundException e) {
                 System.out.println("Unable to write to file: " + JSON_STORE);
             }
-        } else if (! response.equals("q")) {
+        } else if (!response.equals("q")) {
             throw new IllegalArgumentException("Please enter a character from the list above.");
         }
     }
