@@ -4,9 +4,9 @@ import org.json.JSONObject;
 
 /**
  * Represents a class that can be written as a JSONObject
+ * CREDIT: CPSC 210 JsonSerializationDemo Project
  */
 public interface Writeable {
-    // EFFECTS: returns object as a JSON object
-    // CREDIT: CPSC 210 JsonSerializationDemo Project
+    // EFFECTS: returns the current object as a JSON object
     JSONObject toJson();
 }

@@ -49,3 +49,17 @@ Removed note with pitch: 10, and length: QUARTER
 
 - Thu Apr 04 12:28:46 PDT 2024
 Added note with pitch: 12, and length: HALF
+
+### Phase 4: Task 3
+
+I think if I was given the opportunity to refactor my code, I would eliminate the Measure class. To do this, I would put
+the responsibility of keeping the notes to a Measure in the ui. I would probably add a new class in the ui package
+called MeasureRenderer and NoteRenderer, and put the responsibility of rendering the measure onto that class. That class
+would also parse out how many beats are in each measure and split the notes accordingly. This would make more sense,
+since the applications of the current Measure class in the model package are only used in the ui package. It would also
+streamline the save/loading process, as well as the event logging process.
+
+In addition to adding a class to the ui package, I would also split up the SheetRender class into editors for the sheet
+itself, and a purely rendering class. Right now, the class has multiple responsibilities that include things beyond just
+rendering the sheet itself. This would be streamlined by adding a class to take the responsibility of parsing out the
+notes and beats in the measures.

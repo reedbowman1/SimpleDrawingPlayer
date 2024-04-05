@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 import java.util.Calendar;
 import java.util.Date;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Unit tests for the Event class
@@ -22,18 +22,34 @@ public class EventTest {
 
     @BeforeEach
     public void runBefore() {
-        e = new Event("Sensor open at door");   // (1)
-        d = Calendar.getInstance().getTime();   // (2)
+        d = Calendar.getInstance().getTime();   // (1)
+        e = new Event("Sensor open at door");   // (2)
     }
 
     @Test
     public void testEvent() {
         assertEquals("Sensor open at door", e.getDescription());
-        assertEquals(d, e.getDate());
+        assertTrue(d.before(e.getDate()));
+        assertTrue(e.getDate().before(Calendar.getInstance().getTime()));
     }
 
     @Test
     public void testToString() {
         assertEquals(d.toString() + "\n" + "Sensor open at door", e.toString());
+    }
+
+    @Test
+    public void testEqualsNull() {
+        assertNotEquals(null, e);
+    }
+
+    @Test
+    public void testEqualsDiffObject() {
+        assertNotEquals(2, e);
+    }
+
+    @Test
+    public void testEqualsSameObject() {
+        assertEquals(e, e);
     }
 }

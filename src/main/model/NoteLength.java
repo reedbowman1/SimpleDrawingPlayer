@@ -18,20 +18,25 @@ public enum NoteLength {
     private final int value;
     private static final Map map = new HashMap<>();
 
+    // EFFECTS: creates a NoteLength with a value
     NoteLength(int value) {
         this.value = value;
     }
 
+    // MODIFIES: this
+    // EFFECTS: maps values onto NoteLengths
     static {
         for (NoteLength noteLength : NoteLength.values()) {
             map.put(noteLength.value, noteLength);
         }
     }
 
+    // EFFECTS: returns a NoteLength value based off of its corresponding int value
     public static NoteLength valueOf(int noteLength) {
         return (NoteLength) map.get(noteLength);
     }
 
+    // EFFECTS: returns the numerical value of a NoteLength
     public int getValue() {
         return value;
     }

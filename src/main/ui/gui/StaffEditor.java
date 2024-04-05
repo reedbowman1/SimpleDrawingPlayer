@@ -88,6 +88,7 @@ public class StaffEditor extends JFrame {
     // EFFECTS: saves currentSheet's NoteSheet to "notesheet.json"
     public void saveSheet() {
         try {
+            jsonWriter = new JsonWriter(JSON_STORE);
             jsonWriter.open();
             jsonWriter.write(currentSheet.getNoteSheet());
             jsonWriter.close();
@@ -101,7 +102,6 @@ public class StaffEditor extends JFrame {
     // MODIFIES: this, currentSheet
     // EFFECTS: loads saved sheet from "notesheet.json" into currentSheet
     public void loadSheet() {
-        jsonWriter = new JsonWriter(JSON_STORE);
         jsonReader = new JsonReader(JSON_STORE);
         try {
             NoteSheet ns = jsonReader.read();
