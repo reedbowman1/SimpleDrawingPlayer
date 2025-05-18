@@ -7,7 +7,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 /**
- * Represents a tool to remove a Note to a GUI
+ * Represents a tool to delete the last note
  */
 public class DeleteTool extends Tool {
 
@@ -23,9 +23,6 @@ public class DeleteTool extends Tool {
     }
 
     private class DeleteToolClickHandler implements ActionListener {
-
-        // EFFECTS: sets active tool to the delete tool
-        //          called by the framework when the tool is clicked
         @Override
         public void actionPerformed(ActionEvent e) {
             editor.removeFromSheet();

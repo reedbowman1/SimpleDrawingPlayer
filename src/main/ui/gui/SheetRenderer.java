@@ -3,11 +3,14 @@ package ui.gui;
 
 import model.Measure;
 import model.Note;
+import model.NoteLength;
 import model.NoteSheet;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -20,12 +23,29 @@ public class SheetRenderer extends JPanel {
     private static final int MUSIC_LINES_SPACE = 25;
     private static final int NOTE_SPACE = 50;
     private static final int ACCIDENTAL_SPACE = 20;
+    private static final int MIN_WIDTH = 1000;
+    private static final int HEIGHT = 350;
 
     private NoteSheet noteSheet;
+    private NoteLength selectedDuration = NoteLength.QUARTER;
 
     public SheetRenderer(int timeSig) {
         super();
         this.noteSheet = new NoteSheet(timeSig);
+        setPreferredSize(new Dimension(MIN_WIDTH, HEIGHT));
+        setMinimumSize(new Dimension(MIN_WIDTH, HEIGHT));
+        addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                int y = e.getY();
+                int pitch = getPitchFromY(y);
+                if (pitch >= 1 && pitch <= 20) {
+                    Note note = new Note(pitch, selectedDuration);
+                    addNote(note);
+                    repaint();
+                }
+            }
+        });
     }
 
     public NoteSheet getNoteSheet() {
@@ -200,16 +220,17 @@ public class SheetRenderer extends JPanel {
     }
 
     // MODIFIES: this
-    // EFFECTS: adds the given note to the noteSheet
+    // EFFECTS: adds the given note to the noteSheet and updates the panel size if needed
     public void addNote(Note note) {
         noteSheet.addNote(note);
+        updatePanelSize();
     }
 
-
     // MODIFIES: this
-    // EFFECTS: removes the last note from the staff
+    // EFFECTS: removes the last note from the staff and updates the panel size if needed
     public void removeNote() {
         noteSheet.removeNote();
+        updatePanelSize();
         repaint();
     }
 
@@ -217,5 +238,60 @@ public class SheetRenderer extends JPanel {
     // EFFECTS: sets noteSheet to the given note sheet.
     public void setNoteSheet(NoteSheet ns) {
         this.noteSheet = ns;
+    }
+
+    // MODIFIES: this
+    // EFFECTS: sets the duration for the next note to be added
+    public void setSelectedDuration(NoteLength duration) {
+        this.selectedDuration = duration;
+    }
+
+    // EFFECTS: returns the currently selected note duration
+    public NoteLength getSelectedDuration() {
+        return selectedDuration;
+    }
+
+    // MODIFIES: this
+    // EFFECTS: updates the panel size based on the number of notes
+    private void updatePanelSize() {
+        int totalWidth = calculateTotalWidth();
+        if (totalWidth > getPreferredSize().width) {
+            setPreferredSize(new Dimension(totalWidth, HEIGHT));
+            revalidate();
+        }
+    }
+
+    // EFFECTS: calculates the total width needed for all notes
+    private int calculateTotalWidth() {
+        int width = 100; // Initial space for clef and time signature
+        for (Measure measure : noteSheet.getStaff()) {
+            for (Note note : measure.getNotes()) {
+                width += NOTE_SPACE;
+                if (isSharp(note)) {
+                    width += ACCIDENTAL_SPACE;
+                }
+            }
+            width += ACCIDENTAL_SPACE; // Space for measure line
+        }
+        return Math.max(width, MIN_WIDTH);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: maps a y-coordinate to a pitch value (1-20)
+    private int getPitchFromY(int y) {
+        if (y < 50) {
+            return 20;
+        }
+        if (y > 175) {
+            return 1;
+        }
+        int relativeY = y - 50;
+        int line = relativeY / MUSIC_LINES_SPACE;
+        int remainder = relativeY % MUSIC_LINES_SPACE;
+        int pitch = 16 - (line * 2);
+        if (remainder > MUSIC_LINES_SPACE / 2) {
+            pitch--;
+        }
+        return Math.max(1, Math.min(20, pitch));
     }
 }

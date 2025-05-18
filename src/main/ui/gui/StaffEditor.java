@@ -40,7 +40,13 @@ public class StaffEditor extends JFrame {
         String input = JOptionPane.showInputDialog("Enter a time signature (X/4): ");
         SheetRenderer sheetRenderer = new SheetRenderer(Integer.parseInt(input));
         this.currentSheet = sheetRenderer;
-        add(sheetRenderer, BorderLayout.CENTER);
+        
+        // Create a scroll pane with horizontal scrolling
+        JScrollPane scrollPane = new JScrollPane(sheetRenderer);
+        scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+        scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_NEVER);
+        
+        add(scrollPane, BorderLayout.CENTER);
         validate();
     }
 
@@ -80,6 +86,7 @@ public class StaffEditor extends JFrame {
         add(toolArea, BorderLayout.SOUTH);
 
         new DeleteTool(this, toolArea);
+        new ModifyLastNoteTool(this, toolArea);
         new AddTool(this, toolArea);
         new SaveTool(this, toolArea);
         new LoadTool(this, toolArea);
@@ -116,6 +123,10 @@ public class StaffEditor extends JFrame {
 
     public static void main(String... args) {
         new StaffEditor();
+    }
+
+    public SheetRenderer getCurrentSheet() {
+        return currentSheet;
     }
 }
 

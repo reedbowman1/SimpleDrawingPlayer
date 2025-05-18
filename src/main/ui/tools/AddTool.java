@@ -1,6 +1,5 @@
 package ui.tools;
 
-import model.Note;
 import model.NoteLength;
 import ui.gui.StaffEditor;
 
@@ -9,33 +8,39 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 /**
- * Represents a tool to add a Note to a GUI
+ * Represents a tool to select the duration for the next note to be added
  */
 public class AddTool extends Tool {
 
     public AddTool(StaffEditor editor, JComponent parent) {
-        super(editor, parent, "Add New Note");
+        super(editor, parent, "Select Duration");
     }
 
     // MODIFIES: this
     // EFFECTS:  constructs a new listener object which is added to the JButton
     @Override
     protected void addListener() {
-        button.addActionListener(new DeleteToolClickHandler());
+        button.addActionListener(new DurationToolClickHandler());
     }
 
-    private class DeleteToolClickHandler implements ActionListener {
-
-        // EFFECTS: sets active tool to the delete tool
-        //          called by the framework when the tool is clicked
+    private class DurationToolClickHandler implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
-            String input1 = JOptionPane.showInputDialog("Enter a pitch value (1-20): ");
-            int pitch = Integer.parseInt(input1);
-            String input2 = JOptionPane.showInputDialog("Enter a note length value (1 = whole 8 = sixteenth): ");
-            int length = Integer.parseInt(input2);
-            editor.addToSheet(new Note(pitch, NoteLength.valueOf(length)));
-            editor.repaint();
+            String[] options = {"Whole", "Dotted Half", "Half", "Dotted Quarter", 
+                                "Quarter", "Dotted Eighth", "Eighth", "Sixteenth"};
+            int choice = JOptionPane.showOptionDialog(null,
+                    "Select note duration:",
+                    "Note Duration",
+                    JOptionPane.DEFAULT_OPTION,
+                    JOptionPane.QUESTION_MESSAGE,
+                    null,
+                    options,
+                    options[4]); // Default to Quarter note
+
+            if (choice != JOptionPane.CLOSED_OPTION) {
+                NoteLength duration = NoteLength.valueOf(choice + 1);
+                editor.getCurrentSheet().setSelectedDuration(duration);
+            }
         }
     }
 }
